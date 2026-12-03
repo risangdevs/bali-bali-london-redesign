@@ -2,19 +2,16 @@ const root = document.documentElement;
 const entrance = document.querySelector('.entrance');
 const header = document.querySelector('.nav');
 const world = document.querySelector('.temple-world');
-const toggle = document.querySelector('.motion-toggle');
 const flowerStage = document.querySelector('.flower-stage');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = window.matchMedia('(min-width: 768px)');
 const clamp = value => Math.max(0, Math.min(1, value));
 const smooth = (a, b, value) => { const t = clamp((value - a) / (b - a)); return t * t * (3 - 2 * t); };
-let stillPreference = false;
-try { stillPreference = sessionStorage.getItem('bali-bali-e-still') === 'true'; } catch {}
 let temple = null, flower = null, modulePromise = null, generation = 0, graphicsFailed = false;
 let raf = 0, latestProgress = 0, pointer = 0, sampledPointer = 0;
 let flowerVisible = false, flowerPending = false, lastRendered = NaN;
 const sceneModule = () => modulePromise ||= import('./scene.js');
-const motionAllowed = () => desktop.matches && !reduce.matches && !stillPreference && !graphicsFailed && !navigator.connection?.saveData;
+const motionAllowed = () => desktop.matches && !reduce.matches && !graphicsFailed && !navigator.connection?.saveData;
 const renderRequested = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(update); };
 
 function update() {
@@ -47,9 +44,6 @@ function update() {
 async function configureMotion() {
   const token = ++generation;
   root.classList.toggle('still-mode', !motionAllowed());
-  toggle.hidden = !desktop.matches || reduce.matches || !!navigator.connection?.saveData;
-  toggle.textContent = stillPreference ? 'Enable motion' : 'Use still image';
-  toggle.setAttribute('aria-pressed', String(stillPreference));
   world.classList.remove('is-live');
   temple?.dispose(); temple = null;
   flower?.dispose(); flower = null;
@@ -71,7 +65,6 @@ async function configureMotion() {
     if (token !== generation) return;
     graphicsFailed = true;
     root.classList.add('still-mode');
-    toggle.hidden = true;
     world.classList.remove('is-live');
     console.warn('Concept E retained its temple poster:', error.message);
     renderRequested();
@@ -92,18 +85,6 @@ async function loadFlower() {
   finally { flowerPending = false; }
 }
 
-toggle.addEventListener('click', () => {
-  const previousScroll = window.scrollY;
-  const previousHeight = entrance.offsetHeight;
-  const previousBottom = entrance.getBoundingClientRect().bottom;
-  stillPreference = !stillPreference;
-  try { sessionStorage.setItem('bali-bali-e-still', String(stillPreference)); } catch {}
-  configureMotion();
-  // Keep the restaurant reading position when changing the introduction's height.
-  const newHeight = entrance.offsetHeight;
-  const destination = previousBottom <= 0 ? previousScroll + newHeight - previousHeight : Math.min(previousScroll, Math.max(0, newHeight - window.innerHeight));
-  window.scrollTo({ top: Math.max(0, destination), behavior: 'instant' });
-});
 window.addEventListener('scroll', renderRequested, { passive: true });
 window.addEventListener('resize', () => { temple?.resize(); flower?.resize(); lastRendered = NaN; renderRequested(); }, { passive: true });
 window.addEventListener('pointermove', event => {
@@ -116,7 +97,7 @@ desktop.addEventListener('change', configureMotion);
 document.querySelector('#temple-canvas').addEventListener('webglcontextlost', event => {
   event.preventDefault();
   ++generation; graphicsFailed = true; temple?.dispose(); temple = null;
-  world.classList.remove('is-live'); root.classList.add('still-mode'); toggle.hidden = true; renderRequested();
+  world.classList.remove('is-live'); root.classList.add('still-mode'); renderRequested();
 });
 document.querySelector('#flower-canvas').addEventListener('webglcontextlost', event => {
   event.preventDefault(); flower?.dispose(); flower = null; flowerStage.classList.remove('is-live');

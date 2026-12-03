@@ -27,13 +27,13 @@ The temple files were supplied by the user without creator or redistribution lic
 
 Three.js and its GLTF loader are served locally from `assets/concept-e/vendor/` under MIT. There are no remote scripts, HDR environments, decoders or model hosts. A procedural room supplies metallic reflections. Rendering is requested by scroll, pointer and resize events and stops while idle, out of view or the document is hidden. Resources are disposed when motion is disabled or the breakpoint changes. Context loss retains the rendered poster and the reading page.
 
-`assets/concept-e/main.js` owns native-scroll progress, camera sampling, still-image preference, responsive loading and the optional flower. `scene.js` owns Three.js loading, lighting, rendering and disposal. `style.css` owns layout and the dissolve. `assets/navigation.js` supplies the same Escape/outside/focus dismissal used by A–C.
+`assets/concept-e/main.js` owns native-scroll progress, camera sampling, responsive loading and the optional flower. `scene.js` owns Three.js loading, lighting, rendering and disposal. `style.css` owns layout and the dissolve. `assets/navigation.js` supplies the same Escape/outside/focus dismissal used by A–C.
 
 ## Mobile and accessibility
 
 Below 768px, no Three.js module or GLB is requested. A 45 KB temple WebP opens an ordinary scrolling page; the flower also uses a still render. There is no pinned mobile sequence. Menu, booking and calling stay available in a safe-area dock.
 
-Reduced motion, save-data, a manual still-image preference, JavaScript being unavailable, or graphics failure retain the posters. Desktop offers a session-scoped still-image switch. Content stays in semantic HTML. A skip-introduction link, standard anchors and visible focus states allow direct access to the food and booking information. The decorative arrival scene is hidden from accessibility APIs; interactive introduction links become inert when faded out.
+Reduced motion, save-data, JavaScript being unavailable, or graphics failure retain the posters automatically. Content stays in semantic HTML. A skip-introduction link, standard anchors and visible focus states allow direct access to the food and booking information. The decorative arrival scene is hidden from accessibility APIs; interactive introduction links become inert when faded out.
 
 ## Run and maintain
 
@@ -51,6 +51,6 @@ Bookings use telephone links. This prototype neither submits reservations nor pr
 
 ## Verification
 
-Browser checks at 1440 × 900, 390 × 844 and 320 × 568 covered desktop model loading, camera approach and dissolve, the reused flower, section anchors, the manual still-image control, mobile navigation/Escape dismissal, booking access and narrow-screen overflow. Local HTML links, cross-page fragment targets, images and CSS font paths were checked. JavaScript syntax and `git diff --check` passed. No browser console errors appeared in the checked desktop session.
+Browser checks at 1440 × 900, 390 × 844 and 320 × 568 covered desktop model loading, camera approach and dissolve, the reused flower, section anchors, mobile navigation/Escape dismissal, booking access and narrow-screen overflow. Local HTML links, cross-page fragment targets, images and CSS font paths were checked. JavaScript syntax and `git diff --check` passed. No browser console errors appeared in the checked desktop session.
 
 Reduced-motion/save-data and graphics-loss branches were inspected in source; these preferences were not changed on the user's device. Physical-device performance and screen-reader testing remain unverified.
