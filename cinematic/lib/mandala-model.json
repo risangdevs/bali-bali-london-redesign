@@ -1,0 +1,31 @@
+{
+  "title": "Mandala temple",
+  "provenance": "User-supplied files; creator and redistribution licence not provided. Prepared for asset exploration and Concept E.",
+  "modifications": "Original geometry, hierarchy, UVs and materials retained; embedded textures resized and encoded as WebP.",
+  "variants": [
+    {
+      "lod": 0,
+      "file": "temple-lod0.glb",
+      "bytes": 5180608,
+      "triangles": 29614,
+      "meshes": 24,
+      "textureLimit": 2048
+    },
+    {
+      "lod": 1,
+      "file": "temple-lod1.glb",
+      "bytes": 2210508,
+      "triangles": 12936,
+      "meshes": 23,
+      "textureLimit": 1024
+    },
+    {
+      "lod": 2,
+      "file": "temple-lod2.glb",
+      "bytes": 503380,
+      "triangles": 2908,
+      "meshes": 16,
+      "textureLimit": 512
+    }
+  ]
+}

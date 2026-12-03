@@ -1,0 +1,7 @@
+Mandala temple
+Source: user-supplied mandala_temple_LOD0.glb, mandala_temple_LOD1.glb and mandala_temple_LOD2.glb.
+Creator and redistribution licence were not included with the supplied files.
+Concept E uses LOD1 as temple.glb and LOD2 as temple-low.glb.
+Changes: original geometry, UVs, normals, hierarchy and materials retained; embedded textures resized and encoded as WebP.
+Preparation: cinematic/scripts/prepare-mandala.mjs.
+Statistics: cinematic/lib/mandala-model.json.

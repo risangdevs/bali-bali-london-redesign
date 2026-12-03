@@ -15,6 +15,16 @@ npm run export:pages
 
 Development runs at http://127.0.0.1:3000. The exporter invokes the installed Next CLI with the active Node runtime, builds with the Pages base path and copies output into `concept-d/`.
 
+## Mandala temple study
+
+`/temple/` is a separate interactive experiment using the three user-supplied Mandala temple GLBs. It offers golden-hour, daylight and moonlight illumination, orbit/zoom/pan, overview/elevation/plan cameras, animated separation of the seven source groups, wireframe inspection and manual LOD selection. Reduced-motion preferences disable automatic motion and make transitions immediate. This experiment does not replace the restaurant journey.
+
+Run `npm run dev -- --webpack` and open http://127.0.0.1:3000/temple/. Webpack also supports the WASM Next.js bindings on this machine.
+
+Rebuild the local web assets with `node scripts/prepare-mandala.mjs /path/to/source-directory`; the directory must contain `mandala_temple_LOD0.glb`, `mandala_temple_LOD1.glb` and `mandala_temple_LOD2.glb`. Geometry, UVs, normals and node hierarchy remain byte-identical. Textures are resized to at most 2048/1024/512 pixels and encoded as WebP; GLBs declare `EXT_texture_webp`. The resulting files are 5.18/2.21/0.50 MB with 29,614/12,936/2,908 triangles. Statistics and preparation details are recorded in `lib/mandala-model.json`.
+
+The source files were supplied by the user without creator or licence information.
+
 ## Mobile restaurant page
 
 Below 768 px, the site is an ordinary restaurant page with native document scrolling and native chapter anchors. Food photographs sit directly below headings, followed by descriptions, prices and menu links. Story and pre-theatre copy are compact; Visit contains the address, phone, opening hours, group details and footer. Only the opening gateway has a short pass-through transition. There are no later model interludes or nested reading scroll areas. The one safe-area booking/menu dock remains.

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Concept E asset renderer</title><script type="importmap">{"imports":{"three":"../assets/concept-e/vendor/three.module.js"}}</script><style>body{margin:0;background:#1d302b;color:#f0e9d9;font:16px Arial,sans-serif}canvas{display:block;width:800px;height:600px;max-width:100%}#flower{width:600px;height:600px}button{font:inherit;padding:15px;margin:15px}p{margin:15px}</style></head><body><p id="status">Preparing temple and flower…</p><canvas id="temple"></canvas><button id="save-temple" disabled>Save temple poster</button><canvas id="flower"></canvas><button id="save-flower" disabled>Save flower poster</button><script type="module">
+import {createTemple,createFlower} from '../assets/concept-e/scene.js';
+const temple=await createTemple(document.querySelector('#temple'),{capture:true});
+const flower=await createFlower(document.querySelector('#flower'),{capture:true});
+for(const [id,instance] of [['temple',temple],['flower',flower]]){
+  const canvas=document.querySelector('#'+id);
+  const button=document.querySelector('#save-'+id);
+  button.disabled=false;
+  const source=document.createElement('a');source.id=id+'-source';source.textContent='Rendered '+id+' image';source.download=id+'-poster.png';source.href=canvas.toDataURL('image/png');button.after(source);
+  button.onclick=()=>{ instance.render(0); const link=document.createElement('a');link.download=id+'-poster.png';link.href=canvas.toDataURL('image/png');link.click(); };
+}
+document.querySelector('#status').textContent='Temple and flower ready. Download the original model renders.';
+</script></body></html>
