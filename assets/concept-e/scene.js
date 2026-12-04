@@ -61,7 +61,7 @@ export async function createTemple(canvas, { capture = false } = {}) {
   pmrem.dispose();
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshStandardMaterial({ color: '#111c14', roughness: 1 }));
   ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -0.08;
+  ground.position.y = -0.01;
   ground.receiveShadow = true;
   scene.add(ground);
   let disposed = false;
@@ -72,7 +72,6 @@ export async function createTemple(canvas, { capture = false } = {}) {
     const temple = gltf.scene;
     temple.traverse(object => { if (object.isMesh) { object.castShadow = object.receiveShadow = true; } });
     scene.add(temple);
-    const restingPosition = temple.position.clone(), restingRotation = temple.rotation.clone();
     const orbitAxis = new THREE.Vector3(0, 1, 0);
     const start = new THREE.Vector3(47, 32, 56), end = new THREE.Vector3(22, 22, 40), target = new THREE.Vector3();
     let width = 1, height = 1;
@@ -90,11 +89,7 @@ export async function createTemple(canvas, { capture = false } = {}) {
       camera.position.lerpVectors(start, end, travel);
       camera.position.x += pointer * 1.4 * (1 - travel);
       target.set(0, THREE.MathUtils.lerp(11, 10, travel), 0);
-      temple.position.copy(restingPosition);
-      temple.rotation.copy(restingRotation);
       if (!capture && hover) {
-        temple.position.y += hover.lift;
-        temple.rotation.z += hover.tilt;
         camera.position.sub(target).applyAxisAngle(orbitAxis, hover.orbit).add(target);
         camera.position.y += hover.elevation;
       }

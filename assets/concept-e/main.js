@@ -1,4 +1,4 @@
-import { HOVER_RELEASE_SECONDS, sampleTempleHover } from './temple-hover.js?v=6f8ab34ca1';
+import { HOVER_RELEASE_SECONDS, sampleTempleHover } from './temple-hover.js?v=42a7509980';
 
 const root = document.documentElement;
 const entrance = document.querySelector('.entrance');
@@ -14,7 +14,7 @@ let raf = 0, latestProgress = 0, pointer = 0, sampledPointer = 0;
 let flowerVisible = false, flowerPending = false, lastRendered = NaN;
 let hoverTime = 0, hoverReleasedAt = window.scrollY > 1 ? -HOVER_RELEASE_SECONDS : null;
 let lastFrameAt = null, lastAnimationRenderAt = -Infinity, lastDOMProgress = NaN, wasHovering = false;
-const sceneModule = () => modulePromise ||= import('./scene.js?v=f94315187b');
+const sceneModule = () => modulePromise ||= import('./scene.js?v=577b5a44f8');
 const motionAllowed = () => desktop.matches && !reduce.matches && !graphicsFailed && !navigator.connection?.saveData;
 const renderRequested = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(update); };
 
