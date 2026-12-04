@@ -72,6 +72,8 @@ export async function createTemple(canvas, { capture = false } = {}) {
     const temple = gltf.scene;
     temple.traverse(object => { if (object.isMesh) { object.castShadow = object.receiveShadow = true; } });
     scene.add(temple);
+    const restingPosition = temple.position.clone(), restingRotation = temple.rotation.clone();
+    const orbitAxis = new THREE.Vector3(0, 1, 0);
     const start = new THREE.Vector3(47, 32, 56), end = new THREE.Vector3(22, 22, 40), target = new THREE.Vector3();
     let width = 1, height = 1;
     const resize = () => {
@@ -82,12 +84,20 @@ export async function createTemple(canvas, { capture = false } = {}) {
       camera.setViewOffset(width, height, capture ? 0 : -width * 0.17, 0, width, height);
       camera.updateProjectionMatrix();
     };
-    const render = (progress = 0, pointer = 0) => {
+    const render = (progress = 0, pointer = 0, hover = null) => {
       if (disposed) return;
       const travel = smooth(0, 0.85, progress);
       camera.position.lerpVectors(start, end, travel);
       camera.position.x += pointer * 1.4 * (1 - travel);
       target.set(0, THREE.MathUtils.lerp(11, 10, travel), 0);
+      temple.position.copy(restingPosition);
+      temple.rotation.copy(restingRotation);
+      if (!capture && hover) {
+        temple.position.y += hover.lift;
+        temple.rotation.z += hover.tilt;
+        camera.position.sub(target).applyAxisAngle(orbitAxis, hover.orbit).add(target);
+        camera.position.y += hover.elevation;
+      }
       camera.lookAt(target);
       renderer.render(scene, camera);
     };
