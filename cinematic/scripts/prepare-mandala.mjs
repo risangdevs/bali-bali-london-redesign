@@ -1,17 +1,21 @@
 /** Repack user-supplied temple GLBs; keep geometry and resize embedded textures. */
-import { mkdir, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { basename, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { readGlb } from './gateway-source.mjs';
 
-const sourceDir = process.argv[2];
-if (!sourceDir) throw new Error('Usage: node scripts/prepare-mandala.mjs /path/to/source-directory');
+const input = process.argv.slice(2);
+if (input.length !== 1 && input.length !== 3) throw new Error('Usage: node scripts/prepare-mandala.mjs /path/to/source-directory OR /path/to/LOD0.glb /path/to/LOD1.glb /path/to/LOD2.glb');
+const sources = input.length === 3 ? input.map(file => resolve(file)) : [0, 1, 2].map(lod => resolve(input[0], `mandala_temple_LOD${lod}.glb`));
 const root = new URL('../', import.meta.url);
 const output = new URL('public/models/mandala/', root);
 await mkdir(output, { recursive: true });
 const variants = [];
 for (const [lod, resolution, quality] of [[0, 2048, 90], [1, 1024, 86], [2, 512, 82]]) {
-  const { json: j, bin } = await readGlb(resolve(sourceDir, `mandala_temple_LOD${lod}.glb`));
+  const source = sources[lod];
+  const sourceSha256 = createHash('sha256').update(await readFile(source)).digest('hex');
+  const { json: j, bin } = await readGlb(source);
   const replacements = new Map();
   for (const image of j.images) {
     const view = j.bufferViews[image.bufferView];
@@ -52,7 +56,8 @@ for (const [lod, resolution, quality] of [[0, 2048, 90], [1, 1024, 86], [2, 512,
   const file = `temple-lod${lod}.glb`;
   await writeFile(new URL(file, output), glb);
   const triangles = j.meshes.reduce((sum, mesh) => sum + mesh.primitives.reduce((n, p) => n + (j.accessors[p.indices ?? p.attributes.POSITION].count / 3), 0), 0);
-  variants.push({ lod, file, bytes: glb.length, triangles, meshes: j.meshes.length, textureLimit: resolution });
+  const sha256 = createHash('sha256').update(glb).digest('hex');
+  variants.push({ lod, file, bytes: glb.length, triangles, meshes: j.meshes.length, textureLimit: resolution, sourceFile: basename(source), sourceSha256, sha256 });
 }
 const manifest = { title: 'Mandala temple', provenance: 'User-supplied files; creator and redistribution licence not provided. Prepared for asset exploration and Concept E.', modifications: 'Original geometry, hierarchy, UVs and materials retained; embedded textures resized and encoded as WebP.', variants };
 await writeFile(new URL('lib/mandala-model.json', root), JSON.stringify(manifest, null, 2) + '\n');

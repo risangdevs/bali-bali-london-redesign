@@ -21,7 +21,7 @@ The gateway, penjor and guardian from D are deliberately omitted: the supplied t
 
 ## Temple preparation and runtime
 
-`assets/concept-e/models/temple.glb` is the prepared medium model: 12,936 triangles, 2.21 MB. Low-memory desktop hints select `temple-low.glb`: 2,908 triangles, 0.50 MB. Save-data uses the poster. Both models preserve the corresponding supplied model's geometry, UVs, normals, hierarchy and materials. Original embedded textures are resized/recompressed as WebP. Preparation source: `cinematic/scripts/prepare-mandala.mjs`; statistics: `cinematic/lib/mandala-model.json`.
+`assets/concept-e/models/temple.glb` is the prepared medium model: 11,984 triangles, 2.09 MB. Low-memory desktop hints select `temple-low.glb`: 2,908 triangles, 0.62 MB. Save-data uses the poster. Both models preserve the corresponding supplied model's geometry, UVs, normals, hierarchy and materials. Original embedded textures are resized/recompressed as WebP. Preparation source: `cinematic/scripts/prepare-mandala.mjs`; statistics: `cinematic/lib/mandala-model.json`.
 
 The temple files were supplied by the user without creator or redistribution licence information. Preparation details are recorded in `assets/concept-e/models/ATTRIBUTION.txt`.
 
@@ -31,7 +31,7 @@ Three.js and its GLTF loader are served locally from `assets/concept-e/vendor/` 
 
 ## Mobile and accessibility
 
-Below 768px, no Three.js module or GLB is requested. A 45 KB temple WebP opens an ordinary scrolling page; the flower also uses a still render. There is no pinned mobile sequence. Menu, booking and calling stay available in a safe-area dock.
+Below 768px, no Three.js module or GLB is requested. A 46 KB temple WebP opens an ordinary scrolling page; the flower also uses a still render. There is no pinned mobile sequence. Menu, booking and calling stay available in a safe-area dock.
 
 Reduced motion, save-data, JavaScript being unavailable, or graphics failure retain the posters automatically. Content stays in semantic HTML. A skip-introduction link, standard anchors and visible focus states allow direct access to the food and booking information. The decorative arrival scene is hidden from accessibility APIs; interactive introduction links become inert when faded out.
 

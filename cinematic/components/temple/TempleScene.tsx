@@ -6,6 +6,7 @@ import { Environment, Lightformer, OrbitControls, useGLTF } from '@react-three/d
 import { Color, MathUtils, Mesh, MeshStandardMaterial, PerspectiveCamera, Vector3 } from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import type { Mood, View } from './TempleExplorer';
+import manifest from '@/lib/mandala-model.json';
 
 type Props = { mood: Mood; view: View; lod: number; exploded: boolean; wireframe: boolean; rotating: boolean; reducedMotion: boolean; reset: number; onReady: (ready: boolean) => void };
 const palettes = {
@@ -16,7 +17,8 @@ const palettes = {
 const cameraViews: Record<View, [number, number, number]> = { perspective: [54, 39, 62], front: [0, 23, 100], plan: [0, 90, 0.01] };
 
 function Temple({ lod, exploded, wireframe, reducedMotion, onReady }: Pick<Props, 'lod' | 'exploded' | 'wireframe' | 'reducedMotion' | 'onReady'>) {
-  const gltf = useGLTF(`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/models/mandala/temple-lod${lod}.glb`);
+  const variant = manifest.variants[lod];
+  const gltf = useGLTF(`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/models/mandala/${variant.file}?v=${variant.sha256.slice(0, 12)}`);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
   const root = scene.children[0] || scene;
   const base = useMemo(() => new Map(root.children.map(child => [child.uuid, child.position.clone()])), [root]);

@@ -21,7 +21,7 @@ Development runs at http://127.0.0.1:3000. The exporter invokes the installed Ne
 
 Run `npm run dev -- --webpack` and open http://127.0.0.1:3000/temple/. Webpack also supports the WASM Next.js bindings on this machine.
 
-Rebuild the local web assets with `node scripts/prepare-mandala.mjs /path/to/source-directory`; the directory must contain `mandala_temple_LOD0.glb`, `mandala_temple_LOD1.glb` and `mandala_temple_LOD2.glb`. Geometry, UVs, normals and node hierarchy remain byte-identical. Textures are resized to at most 2048/1024/512 pixels and encoded as WebP; GLBs declare `EXT_texture_webp`. The resulting files are 5.18/2.21/0.50 MB with 29,614/12,936/2,908 triangles. Statistics and preparation details are recorded in `lib/mandala-model.json`.
+Rebuild the local web assets with `node scripts/prepare-mandala.mjs /path/to/source-directory`; the directory must contain `mandala_temple_LOD0.glb`, `mandala_temple_LOD1.glb` and `mandala_temple_LOD2.glb`. Alternatively, pass three explicit source paths in LOD0/LOD1/LOD2 order. The manifest records the supplied filenames and source/output SHA-256 hashes. Geometry, UVs, normals and node hierarchy remain byte-identical. Textures are resized to at most 2048/1024/512 pixels and encoded as WebP; GLBs declare `EXT_texture_webp`. The updated files are 5.20/2.09/0.62 MB with 29,078/11,984/2,908 triangles. Statistics and preparation details are recorded in `lib/mandala-model.json`.
 
 The source files were supplied by the user without creator or licence information.
 

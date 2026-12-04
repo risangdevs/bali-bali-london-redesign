@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from './vendor/loaders/GLTFLoader.js';
 import { RoomEnvironment } from './vendor/environments/RoomEnvironment.js';
 
-const modelURL = name => new URL(`models/${name}`, import.meta.url).href;
+const modelVersions = {"temple.glb": "bd6e63eb12bd", "temple-low.glb": "1bb4b6a2d53d"};
+const modelURL = name => new URL(`models/${name}?v=${modelVersions[name]}`, import.meta.url).href;
 const clamp = THREE.MathUtils.clamp;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 

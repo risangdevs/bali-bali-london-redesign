@@ -10,7 +10,7 @@ const smooth = (a, b, value) => { const t = clamp((value - a) / (b - a)); return
 let temple = null, flower = null, modulePromise = null, generation = 0, graphicsFailed = false;
 let raf = 0, latestProgress = 0, pointer = 0, sampledPointer = 0;
 let flowerVisible = false, flowerPending = false, lastRendered = NaN;
-const sceneModule = () => modulePromise ||= import('./scene.js');
+const sceneModule = () => modulePromise ||= import('./scene.js?v=f2ef5eb716');
 const motionAllowed = () => desktop.matches && !reduce.matches && !graphicsFailed && !navigator.connection?.saveData;
 const renderRequested = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(update); };
 

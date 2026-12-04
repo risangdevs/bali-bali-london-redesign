@@ -6,26 +6,35 @@
     {
       "lod": 0,
       "file": "temple-lod0.glb",
-      "bytes": 5180608,
-      "triangles": 29614,
-      "meshes": 24,
-      "textureLimit": 2048
+      "bytes": 5195712,
+      "triangles": 29078,
+      "meshes": 25,
+      "textureLimit": 2048,
+      "sourceFile": "mandala_temple_LOD0 (2).glb",
+      "sourceSha256": "8590a4806a545e90f08dd86037f2fcf491983dbdedae3ca3a7ae5697511c35e4",
+      "sha256": "5e693b31204b4e061251e54176d4bf390402dfcf5a7e42f92df4029e5762b83a"
     },
     {
       "lod": 1,
       "file": "temple-lod1.glb",
-      "bytes": 2210508,
-      "triangles": 12936,
-      "meshes": 23,
-      "textureLimit": 1024
+      "bytes": 2092280,
+      "triangles": 11984,
+      "meshes": 24,
+      "textureLimit": 1024,
+      "sourceFile": "mandala_temple_LOD1 (1).glb",
+      "sourceSha256": "2fab15f60b0518a9327ddd86ca23985e1c8beaa860ba38cecc3c3b6a5062c714",
+      "sha256": "bd6e63eb12bddd2ed459ae16046246b45e068c751d60f1272e9a0bd8c8b251b8"
     },
     {
       "lod": 2,
       "file": "temple-lod2.glb",
-      "bytes": 503380,
+      "bytes": 622188,
       "triangles": 2908,
       "meshes": 16,
-      "textureLimit": 512
+      "textureLimit": 512,
+      "sourceFile": "mandala_temple_LOD2 (1).glb",
+      "sourceSha256": "e17e5a4d734344c862282ade5b913877eeb0b2fe6df8f50445d51344fec0b867",
+      "sha256": "1bb4b6a2d53dd689e6795bc1bc32d3212d03c8cf4f06d6310334f5df02294684"
     }
   ]
 }
